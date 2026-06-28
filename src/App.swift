@@ -514,9 +514,9 @@ class App: AppCenterApplication {
             startingUpdater: false,
             updaterDelegate: App.sparkleDelegate!,
             userDriverDelegate: nil)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 30) {
-            App.updaterController?.startUpdater()
-        }
+        // personal build: auto-updater disabled so Sparkle can't overwrite this patched build.
+        // The updater is left constructed (so the manual "Check for updates" button doesn't
+        // crash on nil) but never auto-started.
         PreferencesEvents.initialize()
         BenchmarkRunner.startIfNeeded()
         showSettingsWindowOnFirstLaunchIfNeeded()

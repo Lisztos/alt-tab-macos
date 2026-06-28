@@ -177,6 +177,11 @@ class LicenseManager {
     }
 
     func computeState() -> LicenseState {
+        // personal build: always Pro (private modification, not for distribution)
+        return .pro
+    }
+
+    func computeStateUpstream() -> LicenseState {
         if keychain.value(account: Self.keychainKeyAccount) != nil {
             let lastValidationResult = defaults.bool(forKey: "lastValidationResult")
             guard lastValidationResult else { return .trialExpired }
